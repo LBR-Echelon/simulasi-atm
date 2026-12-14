@@ -8,8 +8,8 @@ Proyek tugas besar mata kuliah **Berpikir Komputasional dan Pengenalan Pemrogram
 - **Bahasa Pemrograman:** Go (menggunakan tipe data dasar, percabangan, perulangan, dan paket `fmt` saja tanpa *slice* atau *library* tambahan)
 
 ## Fitur Utama (Basic)
-1. **Cek Kartu & Validasi Input:** Meminta input nama dan tipe kartu (`C`, `S`, `G`, `A`), lalu mencocokkan nama pada *string* berpemisah `-` (`<no>-<Tipekartu>-<Nama>`) serta mengulang input jika tidak valid.
-2. **Verifikasi PIN:** Mencocokkan PIN sesuai data pelanggan dari *string* `<no>-<PIN>` dengan batas maksimal 3 kali percobaan.
+1. **Cek Kartu & Validasi Input:** Meminta input nama dan tipe kartu (`C`, `S`, `G`, `A`), serta mengulang input jika tidak valid.
+2. **Verifikasi PIN:** Mencocokkan PIN sesuai data pelanggan dengan batas maksimal 3 kali percobaan.
 3. **Menu Transaksi Dasar:** Pilihan cek saldo, setor tunai, dan tarik tunai dengan pengecekan saldo cukup dan nominal positif, serta opsi transaksi lagi atau keluar.
 
 ## Cara Menjalankan Program
