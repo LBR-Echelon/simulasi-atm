@@ -4,11 +4,12 @@ import "fmt"
 
 func main() {
 	var nama string
-	var jenisKartu string
+	var inputKartu string
 	var pilihan string
 	var lanjut string
 	var namaTarget string
-	var kartuTarget string
+	var jenisKartu rune
+	var kartuTarget rune
 	var nominal float64
 	var saldoBudi float64
 	var saldoAsri float64
@@ -16,6 +17,7 @@ func main() {
 	var akun int
 	var akunTarget int
 	var jumlahInput int
+	var i int
 	var err error
 	var mesin bool
 	var chkaccount bool
@@ -24,9 +26,9 @@ func main() {
 	var blokirAsri bool
 	var blokirVirto bool
 
-	saldoBudi = 1000000
-	saldoAsri = 750000
-	saldoVirto = 1500000
+	saldoBudi = 10000000
+	saldoAsri = 7500000
+	saldoVirto = 6000000
 
 	mesin = true
 	for mesin {
@@ -38,27 +40,32 @@ func main() {
 			fmt.Println("====================================================================")
 			fmt.Println("Masukkan nama dan jenis kartu ((C/S/G/A)(Contoh: Budi C)).")
 			fmt.Print("Input:")
-			jumlahInput, err = fmt.Scan(&nama, &jenisKartu)
+			jumlahInput, err = fmt.Scan(&nama, &inputKartu)
 			if err != nil || jumlahInput != 2 {
 				fmt.Println("Input dihentikan.")
 				return
 			}
 
-			if jenisKartu != "C" && jenisKartu != "S" && jenisKartu != "G" && jenisKartu != "A" {
+			jenisKartu = 0
+			if len(inputKartu) == 1 {
+				jenisKartu = rune(inputKartu[0])
+			}
+
+			if jenisKartu != 'C' && jenisKartu != 'S' && jenisKartu != 'G' && jenisKartu != 'A' {
 				fmt.Println("Format kartu salah. Jenis kartu harus C, S, G, atau A.")
 			} else {
 				akun = 0
-				if nama == "Budi" && jenisKartu == "C" {
+				if nama == "Budi" && jenisKartu == 'C' {
 					akun = 1
-				} else if nama == "Asri" && jenisKartu == "S" {
+				} else if nama == "Asri" && jenisKartu == 'S' {
 					akun = 2
-				} else if nama == "Virto" && jenisKartu == "G" {
+				} else if nama == "Virto" && jenisKartu == 'G' {
 					akun = 3
 				}
 
-				if jenisKartu == "A" && nama != "Tamanya" {
+				if jenisKartu == 'A' && nama != "Tamanya" {
 					fmt.Println("Kartu atau nama tidak terdaftar.")
-				} else if jenisKartu != "A" && akun == 0 {
+				} else if jenisKartu != 'A' && akun == 0 {
 					fmt.Println("Kartu atau nama tidak terdaftar.")
 				} else if akun == 1 && blokirBudi {
 					fmt.Println("Akses kartu ini diblokir.")
@@ -74,13 +81,13 @@ func main() {
 		}
 
 		// PHASE 2 & 3: CEK AKSI (chkaction)
-		// PHASE 2 UI PELANGGAN
 		chkaction = true
-		for chkaction {
-			if jenisKartu != "A" {
-				// ACCOUNT BASIC (C / S / G)
+		if jenisKartu != 'A' {
+			// PHASE 2 UI PELANGGAN (ACCOUNT BASIC: C / S / G)
+			// Limit penggunaan opsi maksimal 3 kali per sesi
+			for i = 1; i <= 3; i++ {
 				fmt.Println()
-				fmt.Println("MENU TRANSAKSI")
+				fmt.Println("MENU TRANSAKSI (Penggunaan", i, "dari 3)")
 				fmt.Println("====================================================================")
 				fmt.Println("[1] Tarik tunai")
 				fmt.Println("[2] Setor tunai")
@@ -104,13 +111,13 @@ func main() {
 						fmt.Println("Nominal harus lebih besar dari 0.")
 					} else if akun == 1 && nominal <= saldoBudi {
 						saldoBudi = saldoBudi - nominal
-						fmt.Println("Penarikan berhasil. Sisa saldo:", saldoBudi)
+						fmt.Println("Penarikan berhasil. Saldo Anda:", int(saldoBudi))
 					} else if akun == 2 && nominal <= saldoAsri {
 						saldoAsri = saldoAsri - nominal
-						fmt.Println("Penarikan berhasil. Sisa saldo:", saldoAsri)
+						fmt.Println("Penarikan berhasil. Saldo Anda:", int(saldoAsri))
 					} else if akun == 3 && nominal <= saldoVirto {
 						saldoVirto = saldoVirto - nominal
-						fmt.Println("Penarikan berhasil. Sisa saldo:", saldoVirto)
+						fmt.Println("Penarikan berhasil. Saldo Anda:", int(saldoVirto))
 					} else {
 						fmt.Println("Saldo tidak mencukupi.")
 					}
@@ -125,30 +132,31 @@ func main() {
 						fmt.Println("Nominal harus lebih besar dari 0.")
 					} else if akun == 1 {
 						saldoBudi = saldoBudi + nominal
-						fmt.Println("Setoran berhasil. Saldo sekarang:", saldoBudi)
+						fmt.Println("Setoran berhasil. Saldo Anda:", int(saldoBudi))
 					} else if akun == 2 {
 						saldoAsri = saldoAsri + nominal
-						fmt.Println("Setoran berhasil. Saldo sekarang:", saldoAsri)
+						fmt.Println("Setoran berhasil. Saldo Anda:", int(saldoAsri))
 					} else if akun == 3 {
 						saldoVirto = saldoVirto + nominal
-						fmt.Println("Setoran berhasil. Saldo sekarang:", saldoVirto)
+						fmt.Println("Setoran berhasil. Saldo Anda:", int(saldoVirto))
 					}
 				} else if pilihan == "3" {
 					if akun == 1 {
-						fmt.Println("Saldo Anda:", saldoBudi)
+						fmt.Println("Saldo Anda:", int(saldoBudi))
 					} else if akun == 2 {
-						fmt.Println("Saldo Anda:", saldoAsri)
+						fmt.Println("Saldo Anda:", int(saldoAsri))
 					} else if akun == 3 {
-						fmt.Println("Saldo Anda:", saldoVirto)
+						fmt.Println("Saldo Anda:", int(saldoVirto))
 					}
 				} else if pilihan == "4" {
 					chkaction = false
 					fmt.Println("Kartu dikeluarkan.")
+					break
 				} else {
 					fmt.Println("Pilihan tidak valid.")
 				}
 
-				if chkaction {
+				if i < 3 {
 					fmt.Print("Masih ingin menggunakan UI mesin? (y/n): ")
 					jumlahInput, err = fmt.Scan(&lanjut)
 					if err != nil || jumlahInput != 1 {
@@ -158,11 +166,17 @@ func main() {
 					if lanjut != "y" && lanjut != "Y" {
 						chkaction = false
 						fmt.Println("Kartu dikeluarkan.")
+						break
 					}
+				} else {
+					chkaction = false
+					fmt.Println("Batas penggunaan opsi (3 kali) telah tercapai. Kartu terpaksa dikeluarkan.")
 				}
-			} else {
-				// PHASE 3 UI ADMIN (A)
-				// ACCOUNT ADMIN (A)
+			}
+		} else {
+			// PHASE 3 UI ADMIN (A)
+			// ACCOUNT ADMIN (A)
+			for chkaction {
 				fmt.Println()
 				fmt.Println("MENU ADMIN")
 				fmt.Println("====================================================================")
@@ -184,18 +198,23 @@ func main() {
 						return
 					}
 					fmt.Print("Masukkan jenis kartu (C/S/G): ")
-					jumlahInput, err = fmt.Scan(&kartuTarget)
+					jumlahInput, err = fmt.Scan(&inputKartu)
 					if err != nil || jumlahInput != 1 {
 						fmt.Println("Input dihentikan.")
 						return
 					}
 
+					kartuTarget = 0
+					if len(inputKartu) == 1 {
+						kartuTarget = rune(inputKartu[0])
+					}
+
 					akunTarget = 0
-					if namaTarget == "Budi" && kartuTarget == "C" {
+					if namaTarget == "Budi" && kartuTarget == 'C' {
 						akunTarget = 1
-					} else if namaTarget == "Asri" && kartuTarget == "S" {
+					} else if namaTarget == "Asri" && kartuTarget == 'S' {
 						akunTarget = 2
-					} else if namaTarget == "Virto" && kartuTarget == "G" {
+					} else if namaTarget == "Virto" && kartuTarget == 'G' {
 						akunTarget = 3
 					}
 
@@ -253,6 +272,5 @@ func main() {
 			}
 		}
 	}
-
 	fmt.Println("Terima kasih telah menggunakan Simulasi ATM.")
 }
