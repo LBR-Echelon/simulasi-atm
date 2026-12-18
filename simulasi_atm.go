@@ -11,6 +11,8 @@ func main() {
 	var jenisKartu rune
 	var kartuTarget rune
 	var nominal float64
+	var pajak float64
+	var totalTransaksi float64
 	var saldoBudi float64
 	var saldoAsri float64
 	var saldoVirto float64
@@ -36,8 +38,9 @@ func main() {
 		chkaccount = true
 		for chkaccount {
 			fmt.Println()
-			fmt.Println("SIMULASI ATM")
 			fmt.Println("====================================================================")
+			fmt.Println("SIMULASI ATM")
+			fmt.Println("--------------------------------------------------------------------")
 			fmt.Println("Masukkan nama dan jenis kartu ((C/S/G/A)(Contoh: Budi C)).")
 			fmt.Print("Input:")
 			jumlahInput, err = fmt.Scan(&nama, &inputKartu)
@@ -83,12 +86,22 @@ func main() {
 		// PHASE 2 & 3: CEK AKSI (chkaction)
 		chkaction = true
 		if jenisKartu != 'A' {
+			// Tentukan pajak nominal tetap berdasarkan jenis kartu (C: 5000, S: 2500, G: 1000)
+			if jenisKartu == 'C' {
+				pajak = 5000
+			} else if jenisKartu == 'S' {
+				pajak = 2500
+			} else if jenisKartu == 'G' {
+				pajak = 1000
+			}
+
 			// PHASE 2 UI PELANGGAN (ACCOUNT BASIC: C / S / G)
 			// Limit penggunaan opsi maksimal 3 kali per sesi
 			for i = 1; i <= 3; i++ {
 				fmt.Println()
+				fmt.Println("--------------------------------------------------------------------")
 				fmt.Println("MENU TRANSAKSI (Penggunaan", i, "dari 3)")
-				fmt.Println("====================================================================")
+				fmt.Println("--------------------------------------------------------------------")
 				fmt.Println("[1] Tarik tunai")
 				fmt.Println("[2] Setor tunai")
 				fmt.Println("[3] Cek saldo")
@@ -109,17 +122,20 @@ func main() {
 					}
 					if nominal <= 0 {
 						fmt.Println("Nominal harus lebih besar dari 0.")
-					} else if akun == 1 && nominal <= saldoBudi {
-						saldoBudi = saldoBudi - nominal
-						fmt.Println("Penarikan berhasil. Saldo Anda:", int(saldoBudi))
-					} else if akun == 2 && nominal <= saldoAsri {
-						saldoAsri = saldoAsri - nominal
-						fmt.Println("Penarikan berhasil. Saldo Anda:", int(saldoAsri))
-					} else if akun == 3 && nominal <= saldoVirto {
-						saldoVirto = saldoVirto - nominal
-						fmt.Println("Penarikan berhasil. Saldo Anda:", int(saldoVirto))
 					} else {
-						fmt.Println("Saldo tidak mencukupi.")
+						totalTransaksi = nominal + pajak
+						if akun == 1 && totalTransaksi <= saldoBudi {
+							saldoBudi = saldoBudi - totalTransaksi
+							fmt.Println("Penarikan berhasil. Pajak:", int(pajak), "| Total terpotong:", int(totalTransaksi), "| Saldo Anda:", int(saldoBudi))
+						} else if akun == 2 && totalTransaksi <= saldoAsri {
+							saldoAsri = saldoAsri - totalTransaksi
+							fmt.Println("Penarikan berhasil. Pajak:", int(pajak), "| Total terpotong:", int(totalTransaksi), "| Saldo Anda:", int(saldoAsri))
+						} else if akun == 3 && totalTransaksi <= saldoVirto {
+							saldoVirto = saldoVirto - totalTransaksi
+							fmt.Println("Penarikan berhasil. Pajak:", int(pajak), "| Total terpotong:", int(totalTransaksi), "| Saldo Anda:", int(saldoVirto))
+						} else {
+							fmt.Println("Saldo tidak mencukupi. Total penarikan + pajak:", int(totalTransaksi))
+						}
 					}
 				} else if pilihan == "2" {
 					fmt.Print("Masukkan nominal setoran: ")
@@ -178,8 +194,9 @@ func main() {
 			// ACCOUNT ADMIN (A)
 			for chkaction {
 				fmt.Println()
+				fmt.Println("--------------------------------------------------------------------")
 				fmt.Println("MENU ADMIN")
-				fmt.Println("====================================================================")
+				fmt.Println("--------------------------------------------------------------------")
 				fmt.Println("[1] Blokir atau buka akses pelanggan")
 				fmt.Println("[2] Keluarkan kartu admin")
 				fmt.Println("[3] Matikan mesin ATM")
