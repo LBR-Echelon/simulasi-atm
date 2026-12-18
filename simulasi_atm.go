@@ -114,7 +114,7 @@ func main() {
 				}
 
 				if pilihan == "1" {
-					fmt.Print("Masukkan nominal penarikan: ")
+					fmt.Print("Masukkan nominal penarikan: Rp ")
 					jumlahInput, err = fmt.Scan(&nominal)
 					if err != nil || jumlahInput != 1 {
 						fmt.Println("Input dihentikan.")
@@ -126,19 +126,19 @@ func main() {
 						totalTransaksi = nominal + pajak
 						if akun == 1 && totalTransaksi <= saldoBudi {
 							saldoBudi = saldoBudi - totalTransaksi
-							fmt.Println("Penarikan berhasil. Pajak:", int(pajak), "| Total terpotong:", int(totalTransaksi), "| Saldo Anda:", int(saldoBudi))
+							fmt.Println("Penarikan berhasil. Pajak: Rp", int(pajak), "| Total terpotong: Rp", int(totalTransaksi), "| Saldo Anda: Rp", int(saldoBudi))
 						} else if akun == 2 && totalTransaksi <= saldoAsri {
 							saldoAsri = saldoAsri - totalTransaksi
-							fmt.Println("Penarikan berhasil. Pajak:", int(pajak), "| Total terpotong:", int(totalTransaksi), "| Saldo Anda:", int(saldoAsri))
+							fmt.Println("Penarikan berhasil. Pajak: Rp", int(pajak), "| Total terpotong: Rp", int(totalTransaksi), "| Saldo Anda: Rp", int(saldoAsri))
 						} else if akun == 3 && totalTransaksi <= saldoVirto {
 							saldoVirto = saldoVirto - totalTransaksi
-							fmt.Println("Penarikan berhasil. Pajak:", int(pajak), "| Total terpotong:", int(totalTransaksi), "| Saldo Anda:", int(saldoVirto))
+							fmt.Println("Penarikan berhasil. Pajak: Rp", int(pajak), "| Total terpotong: Rp", int(totalTransaksi), "| Saldo Anda: Rp", int(saldoVirto))
 						} else {
-							fmt.Println("Saldo tidak mencukupi. Total penarikan + pajak:", int(totalTransaksi))
+							fmt.Println("Saldo tidak mencukupi. Total penarikan + pajak: Rp", int(totalTransaksi))
 						}
 					}
 				} else if pilihan == "2" {
-					fmt.Print("Masukkan nominal setoran: ")
+					fmt.Print("Masukkan nominal setoran: Rp ")
 					jumlahInput, err = fmt.Scan(&nominal)
 					if err != nil || jumlahInput != 1 {
 						fmt.Println("Input dihentikan.")
@@ -148,21 +148,21 @@ func main() {
 						fmt.Println("Nominal harus lebih besar dari 0.")
 					} else if akun == 1 {
 						saldoBudi = saldoBudi + nominal
-						fmt.Println("Setoran berhasil. Saldo Anda:", int(saldoBudi))
+						fmt.Println("Setoran berhasil. Saldo Anda: Rp", int(saldoBudi))
 					} else if akun == 2 {
 						saldoAsri = saldoAsri + nominal
-						fmt.Println("Setoran berhasil. Saldo Anda:", int(saldoAsri))
+						fmt.Println("Setoran berhasil. Saldo Anda: Rp", int(saldoAsri))
 					} else if akun == 3 {
 						saldoVirto = saldoVirto + nominal
-						fmt.Println("Setoran berhasil. Saldo Anda:", int(saldoVirto))
+						fmt.Println("Setoran berhasil. Saldo Anda: Rp", int(saldoVirto))
 					}
 				} else if pilihan == "3" {
 					if akun == 1 {
-						fmt.Println("Saldo Anda:", int(saldoBudi))
+						fmt.Println("Saldo Anda: Rp", int(saldoBudi))
 					} else if akun == 2 {
-						fmt.Println("Saldo Anda:", int(saldoAsri))
+						fmt.Println("Saldo Anda: Rp", int(saldoAsri))
 					} else if akun == 3 {
-						fmt.Println("Saldo Anda:", int(saldoVirto))
+						fmt.Println("Saldo Anda: Rp", int(saldoVirto))
 					}
 				} else if pilihan == "4" {
 					chkaction = false
