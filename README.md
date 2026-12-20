@@ -5,15 +5,35 @@ Proyek tugas besar mata kuliah **Berpikir Komputasional dan Pengenalan Pemrogram
 - **Kelas:** BS1IT-50-REG-06
 - **Anggota 1:** Lintang Bagaskara Randityo
 - **Anggota 2:** Fadriel Hafidzh Samudera
-- **Bahasa Pemrograman:** Go (menggunakan tipe data dasar, percabangan, perulangan, dan paket `fmt` saja tanpa *slice* atau *library* tambahan)
+- Bahasa Pemrograman: Go (menggunakan tipe data dasar `string`, `rune`, `int`, `float64`, `bool`, `error`, percabangan, perulangan, dan paket standar `fmt` saja tanpa library tambahan)
 
-## Fitur Utama (Basic)
-1. **Cek Kartu & Validasi Input:** Meminta input nama dan tipe kartu (`C`, `S`, `G`, `A`), serta mengulang input jika tidak valid.
-2. **Verifikasi PIN:** Mencocokkan PIN sesuai data pelanggan dengan batas maksimal 3 kali percobaan.
-3. **Menu Transaksi Dasar:** Pilihan cek saldo, setor tunai, dan tarik tunai dengan pengecekan saldo cukup dan nominal positif, serta opsi transaksi lagi atau keluar.
+## Fitur Utama
+
+1. Cek Akun & Validasi Kartu: Meminta input nama dan jenis kartu (`C`, `S`, `G`, atau `A`), memeriksa akun terdaftar dan status blokir, serta mengulang input jika tidak valid.
+2. Menu Pelanggan (`C`, `S`, `G`):
+   - Tarik tunai dengan pajak penarikan tetap sesuai jenis kartu dan pengecekan kecukupan saldo.
+   - Setor tunai tanpa potongan pajak.
+   - Cek saldo dan keluarkan kartu.
+   - Validasi input nominal agar hanya menerima angka bulat positif (huruf, nol, desimal, atau nilai negatif diminta ulang tanpa menghentikan program).
+   - Batas penggunaan maksimal 3 kali per sesi.
+3. Menu Admin (`A`):
+   - Memblokir atau membuka akses kartu pelanggan.
+   - Mengeluarkan kartu admin.
+   - Mematikan mesin ATM untuk mengakhiri program.
+
+## Data Akun Terdaftar
+
+| Nama | Jenis Kartu | Peran | Saldo Awal | Pajak Tarik Tunai |
+| --- | --- | --- | --- | --- |
+| Budi | C | Pelanggan | Rp 10.000.000 | Rp 5.000 |
+| Asri | S | Pelanggan | Rp 7.500.000 | Rp 2.500 |
+| Virto | G | Pelanggan | Rp 6.000.000 | Rp 1.000 |
+| Tamanya | A | Admin | - | - |
 
 ## Cara Menjalankan Program
-Pastikan Go sudah terpasang di terminal, lalu jalankan:
+
+Pastikan Go sudah terpasang di terminal dan di folder khusus, lalu jalankan perintah berikut di folder repository:
 
 ```bash
-go run simulasi_atm.go
+go run simulasiATM.go
+```
