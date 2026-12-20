@@ -5,11 +5,13 @@ import "fmt"
 func main() {
 	var nama string
 	var inputKartu string
+	var inputNominal string
 	var pilihan string
 	var lanjut string
 	var namaTarget string
 	var jenisKartu rune
 	var kartuTarget rune
+	var digit rune
 	var nominal float64
 	var pajak float64
 	var totalTransaksi float64
@@ -20,10 +22,12 @@ func main() {
 	var akunTarget int
 	var jumlahInput int
 	var i int
+	var idx int
 	var err error
 	var mesin bool
 	var chkaccount bool
 	var chkaction bool
+	var validNominal bool
 	var blokirBudi bool
 	var blokirAsri bool
 	var blokirVirto bool
@@ -97,7 +101,7 @@ func main() {
 
 			// PHASE 2 UI PELANGGAN (ACCOUNT BASIC: C / S / G)
 			// Limit penggunaan opsi maksimal 3 kali per sesi
-			for i = 1; i <= 3; i++ {
+			for i = 1; i <= 3 && chkaction; i++ {
 				fmt.Println()
 				fmt.Println("--------------------------------------------------------------------")
 				fmt.Println("MENU TRANSAKSI (Penggunaan", i, "dari 3)")
@@ -114,39 +118,85 @@ func main() {
 				}
 
 				if pilihan == "1" {
-					fmt.Print("Masukkan nominal penarikan: Rp ")
-					jumlahInput, err = fmt.Scan(&nominal)
-					if err != nil || jumlahInput != 1 {
-						fmt.Println("Input dihentikan.")
-						return
-					}
-					if nominal <= 0 {
-						fmt.Println("Nominal harus lebih besar dari 0.")
-					} else {
-						totalTransaksi = nominal + pajak
-						if akun == 1 && totalTransaksi <= saldoBudi {
-							saldoBudi = saldoBudi - totalTransaksi
-							fmt.Println("Penarikan berhasil. Pajak: Rp", int(pajak), "| Total terpotong: Rp", int(totalTransaksi), "| Saldo Anda: Rp", int(saldoBudi))
-						} else if akun == 2 && totalTransaksi <= saldoAsri {
-							saldoAsri = saldoAsri - totalTransaksi
-							fmt.Println("Penarikan berhasil. Pajak: Rp", int(pajak), "| Total terpotong: Rp", int(totalTransaksi), "| Saldo Anda: Rp", int(saldoAsri))
-						} else if akun == 3 && totalTransaksi <= saldoVirto {
-							saldoVirto = saldoVirto - totalTransaksi
-							fmt.Println("Penarikan berhasil. Pajak: Rp", int(pajak), "| Total terpotong: Rp", int(totalTransaksi), "| Saldo Anda: Rp", int(saldoVirto))
+					validNominal = false
+					for !validNominal {
+						fmt.Print("Masukkan nominal penarikan: Rp ")
+						jumlahInput, err = fmt.Scan(&inputNominal)
+						if err != nil || jumlahInput != 1 {
+							fmt.Println("Input dihentikan.")
+							return
+						}
+
+						if len(inputNominal) == 0 {
+							fmt.Println("Nominal tidak valid. Masukkan angka saja.")
 						} else {
-							fmt.Println("Saldo tidak mencukupi. Total penarikan + pajak: Rp", int(totalTransaksi))
+							validNominal = true
+							nominal = 0
+							for idx = 0; idx < len(inputNominal) && validNominal; idx++ {
+								digit = rune(inputNominal[idx])
+								if digit < '0' || digit > '9' {
+									validNominal = false
+								} else {
+									nominal = nominal*10 + float64(digit-'0')
+								}
+							}
+
+							if !validNominal {
+								fmt.Println("Input tidak valid. Masukkan angka bulat positif saja.")
+							} else if nominal <= 0 {
+								fmt.Println("Nominal harus lebih besar dari 0.")
+								validNominal = false
+							}
 						}
 					}
-				} else if pilihan == "2" {
-					fmt.Print("Masukkan nominal setoran: Rp ")
-					jumlahInput, err = fmt.Scan(&nominal)
-					if err != nil || jumlahInput != 1 {
-						fmt.Println("Input dihentikan.")
-						return
+
+					totalTransaksi = nominal + pajak
+					if akun == 1 && totalTransaksi <= saldoBudi {
+						saldoBudi = saldoBudi - totalTransaksi
+						fmt.Println("Penarikan berhasil. Pajak: Rp", int(pajak), "| Total terpotong: Rp", int(totalTransaksi), "| Saldo Anda: Rp", int(saldoBudi))
+					} else if akun == 2 && totalTransaksi <= saldoAsri {
+						saldoAsri = saldoAsri - totalTransaksi
+						fmt.Println("Penarikan berhasil. Pajak: Rp", int(pajak), "| Total terpotong: Rp", int(totalTransaksi), "| Saldo Anda: Rp", int(saldoAsri))
+					} else if akun == 3 && totalTransaksi <= saldoVirto {
+						saldoVirto = saldoVirto - totalTransaksi
+						fmt.Println("Penarikan berhasil. Pajak: Rp", int(pajak), "| Total terpotong: Rp", int(totalTransaksi), "| Saldo Anda: Rp", int(saldoVirto))
+					} else {
+						fmt.Println("Saldo tidak mencukupi. Total penarikan + pajak: Rp", int(totalTransaksi))
 					}
-					if nominal <= 0 {
-						fmt.Println("Nominal harus lebih besar dari 0.")
-					} else if akun == 1 {
+				} else if pilihan == "2" {
+					validNominal = false
+					for !validNominal {
+						fmt.Print("Masukkan nominal setoran: Rp ")
+						jumlahInput, err = fmt.Scan(&inputNominal)
+						if err != nil || jumlahInput != 1 {
+							fmt.Println("Input dihentikan.")
+							return
+						}
+
+						if len(inputNominal) == 0 {
+							fmt.Println("Nominal tidak valid. Masukkan angka saja.")
+						} else {
+							validNominal = true
+							nominal = 0
+							for idx = 0; idx < len(inputNominal) && validNominal; idx++ {
+								digit = rune(inputNominal[idx])
+								if digit < '0' || digit > '9' {
+									validNominal = false
+								} else {
+									nominal = nominal*10 + float64(digit-'0')
+								}
+							}
+
+							if !validNominal {
+								fmt.Println("Input tidak valid. Masukkan angka bulat positif saja.")
+							} else if nominal <= 0 {
+								fmt.Println("Nominal harus lebih besar dari 0.")
+								validNominal = false
+							}
+						}
+					}
+
+					if akun == 1 {
 						saldoBudi = saldoBudi + nominal
 						fmt.Println("Setoran berhasil. Saldo Anda: Rp", int(saldoBudi))
 					} else if akun == 2 {
@@ -167,26 +217,25 @@ func main() {
 				} else if pilihan == "4" {
 					chkaction = false
 					fmt.Println("Kartu dikeluarkan.")
-					break
 				} else {
 					fmt.Println("Pilihan tidak valid.")
 				}
-
-				if i < 3 {
-					fmt.Print("Masih ingin menggunakan UI mesin? (y/n): ")
-					jumlahInput, err = fmt.Scan(&lanjut)
-					if err != nil || jumlahInput != 1 {
-						fmt.Println("Input dihentikan.")
-						return
-					}
-					if lanjut != "y" && lanjut != "Y" {
+				if chkaction {
+					if i < 3 {
+						fmt.Print("Masih ingin menggunakan UI mesin? (y/n): ")
+						jumlahInput, err = fmt.Scan(&lanjut)
+						if err != nil || jumlahInput != 1 {
+							fmt.Println("Input dihentikan.")
+							return
+						}
+						if lanjut != "y" && lanjut != "Y" {
+							chkaction = false
+							fmt.Println("Kartu dikeluarkan.")
+						}
+					} else {
 						chkaction = false
-						fmt.Println("Kartu dikeluarkan.")
-						break
+						fmt.Println("Batas penggunaan opsi (3 kali) telah tercapai. Kartu terpaksa dikeluarkan.")
 					}
-				} else {
-					chkaction = false
-					fmt.Println("Batas penggunaan opsi (3 kali) telah tercapai. Kartu terpaksa dikeluarkan.")
 				}
 			}
 		} else {
